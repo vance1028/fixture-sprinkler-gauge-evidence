@@ -1,0 +1,227 @@
+{
+  "parameters": {
+    "shared": {
+      "available": [
+        21,
+        45
+      ],
+      "mount": 4,
+      "oldSpan": 15,
+      "newSpan": 13
+    },
+    "routing": {
+      "old": [
+        1,
+        4
+      ],
+      "new": [
+        2,
+        6
+      ]
+    },
+    "qualified": {
+      "old": [
+        20,
+        28
+      ]
+    },
+    "orders": {
+      "old": {
+        "additional": [
+          28,
+          32
+        ],
+        "timeout": 52
+      },
+      "new": {
+        "threshold": [
+          32,
+          34
+        ],
+        "timeout": 51
+      }
+    },
+    "intervalRule": {
+      "segment": "half-open",
+      "initialClockMargin": 2
+    },
+    "calibration": {
+      "boundsByGauge": {
+        "M1": [
+          -1,
+          1
+        ],
+        "P3": [
+          -0.2,
+          0.2
+        ]
+      },
+      "referenceUnit": "synthetic units",
+      "guardDelayByBranch": {
+        "old": [
+          1,
+          4
+        ],
+        "new": [
+          2,
+          6
+        ]
+      }
+    },
+    "partial": {
+      "oldQualified": [
+        20,
+        28
+      ],
+      "newStandalone": [
+        30,
+        31
+      ],
+      "claimAt": 40
+    },
+    "switch": {
+      "beforeAt": 21,
+      "witness": "independent local mount"
+    }
+  },
+  "devices": [
+    {
+      "id": "legacy",
+      "mode": "line",
+      "boot": 2,
+      "history": 5,
+      "receipts": 1
+    },
+    {
+      "id": "dual",
+      "mode": "binary",
+      "boot": 3,
+      "history": 6,
+      "receipts": 2
+    },
+    {
+      "id": "fittings",
+      "mode": "udp",
+      "boot": 4,
+      "history": 7,
+      "receipts": 3
+    },
+    {
+      "id": "shop",
+      "mode": "line",
+      "boot": 5,
+      "history": 5,
+      "receipts": 1
+    },
+    {
+      "id": "handover",
+      "mode": "binary",
+      "boot": 6,
+      "history": 6,
+      "receipts": 2
+    }
+  ],
+  "events": [
+    [
+      3,
+      "fittings",
+      "port",
+      {
+        "junction": "J1",
+        "a": "s1",
+        "b": "out1",
+        "coupler": "v2",
+        "actualAt": 3
+      }
+    ],
+    [
+      6,
+      "legacy",
+      "pressure",
+      {
+        "node": "s1",
+        "gauge": "M1",
+        "boot": 2,
+        "from": 3,
+        "to": 6,
+        "lo": 20,
+        "hi": 27
+      }
+    ],
+    [
+      9,
+      "shop",
+      "outflow",
+      {
+        "branch": "old",
+        "min": 3,
+        "max": 7,
+        "from": 4,
+        "to": 9
+      }
+    ],
+    [
+      12,
+      "fittings",
+      "port",
+      {
+        "junction": "J1",
+        "a": "s1",
+        "b": "return",
+        "coupler": "v3",
+        "actualAt": 12
+      }
+    ],
+    [
+      19,
+      "dual",
+      "mount",
+      {
+        "gauge": "P3",
+        "branch": "old",
+        "inPlace": false,
+        "at": 19
+      }
+    ],
+    [
+      20,
+      "handover",
+      "claim",
+      {
+        "order": "o67",
+        "branch": "old",
+        "range": [
+          20,
+          28
+        ],
+        "phase": "received"
+      }
+    ],
+    [
+      24,
+      "legacy",
+      "pressure",
+      {
+        "node": "out1",
+        "gauge": "M1",
+        "boot": 2,
+        "from": 21,
+        "to": 24,
+        "lo": 8,
+        "hi": 10
+      }
+    ],
+    [
+      26,
+      "shop",
+      "outflow",
+      {
+        "branch": "independent",
+        "min": 4,
+        "max": 4,
+        "from": 20,
+        "to": 25
+      }
+    ]
+  ]
+}
