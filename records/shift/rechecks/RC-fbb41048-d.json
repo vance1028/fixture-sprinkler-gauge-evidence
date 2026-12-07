@@ -1,0 +1,202 @@
+{
+  "orderId": "MO-SHIFT-A",
+  "tierId": "new-narrow",
+  "auditor": "审核员·林",
+  "kind": "alternate-parameter-recheck",
+  "overrides": {
+    "clockMargin": 3,
+    "clockOffsets": {
+      "dual": 1
+    },
+    "assembly": {
+      "gauge": "P3",
+      "mountedBranch": "new",
+      "mountAt": 21,
+      "mountDuration": 4,
+      "rebootAt": 32,
+      "note": "重启不移装，装配输入按本地 mount 见证"
+    },
+    "calibration": null
+  },
+  "rawEvidenceCount": 16,
+  "basedOnSignoff": {
+    "id": "SIGN-NEW-NARROW-ALL-02",
+    "parameterDigest": "b6e3223eb84fe801"
+  },
+  "originalParameterDigest": "b6e3223eb84fe801",
+  "results": [
+    {
+      "tierId": "new-narrow",
+      "branch": "new",
+      "verdict": "satisfied",
+      "requiredRange": [
+        32,
+        34
+      ],
+      "recomputedInterval": [
+        32.6,
+        33.5
+      ],
+      "nominal": [
+        32.8,
+        33.3
+      ],
+      "stability": {
+        "requiredSpan": 13,
+        "bestGeneration": "P3|b4",
+        "longest": {
+          "from": 32,
+          "to": 45,
+          "length": 13
+        },
+        "met": true
+      },
+      "attribution": [
+        {
+          "status": "attributed",
+          "sourcePossible": {
+            "from": 29,
+            "to": 45
+          },
+          "matches": [
+            {
+              "pressureUid": "segment:P3|b3:25-32",
+              "memberUids": [
+                "evt:dual:b3:i3:pressure",
+                "evt:dual:b3:i4:pressure"
+              ],
+              "generation": 3,
+              "overlap": null,
+              "sourceWindow": {
+                "from": 32,
+                "to": 42
+              }
+            },
+            {
+              "pressureUid": "segment:P3|b4:32-45",
+              "memberUids": [
+                "evt:dual:b4:i1:pressure",
+                "evt:dual:b4:i2:pressure"
+              ],
+              "generation": 4,
+              "overlap": {
+                "from": 32,
+                "to": 42,
+                "length": 10
+              },
+              "sourceWindow": {
+                "from": 32,
+                "to": 42
+              }
+            }
+          ]
+        }
+      ],
+      "possibleRanges": [
+        {
+          "label": "P3/boot3 校准后压力可能带",
+          "range": [
+            32.7,
+            33.7
+          ],
+          "nominal": [
+            32.9,
+            33.5
+          ],
+          "generation": 3,
+          "uids": [
+            "evt:dual:b3:i3:pressure",
+            "evt:dual:b3:i4:pressure"
+          ]
+        },
+        {
+          "label": "P3/boot4 校准后压力可能带",
+          "range": [
+            32.6,
+            33.5
+          ],
+          "nominal": [
+            32.8,
+            33.3
+          ],
+          "generation": 4,
+          "uids": [
+            "evt:dual:b4:i1:pressure",
+            "evt:dual:b4:i2:pressure"
+          ]
+        },
+        {
+          "label": "接法代次不符的 M1@s1 读数（active=v2，expected=v3）",
+          "range": [
+            19,
+            28
+          ],
+          "nominal": [
+            20,
+            27
+          ],
+          "generation": 2,
+          "excludedFromCoverage": true,
+          "reason": "该读数窗口内实际生效的是另一接法；支路被隔开时供水总压不等于接件两端差",
+          "uids": [
+            "evt:legacy:b2:i1:pressure"
+          ],
+          "window": {
+            "from": 3,
+            "to": 6
+          }
+        },
+        {
+          "label": "未绑定到本接件端点的 M1@out1",
+          "range": null,
+          "excludedFromCoverage": true,
+          "uids": [
+            "evt:legacy:b2:i2:pressure"
+          ]
+        }
+      ],
+      "independentSegments": [
+        {
+          "kind": "return-flow-attributed",
+          "flowUid": "evt:shop:b5:i3:outflow",
+          "branch": "new",
+          "flowWindow": {
+            "from": 38,
+            "to": 44
+          },
+          "sourceWindow": {
+            "from": 32,
+            "to": 42
+          },
+          "overlap": {
+            "from": 32,
+            "to": 42,
+            "length": 10
+          },
+          "matchedSegment": "segment:P3|b4:32-45",
+          "generation": 4
+        }
+      ],
+      "closure": {
+        "closed": true,
+        "reasons": [],
+        "warnings": [
+          "1 条压力读数虽落在同名端点，但产生于另一接法代次，已隔离不计入本档（共享供水节点/换通道时尤其需要）",
+          "1 条压力读数的节点不属于本接件登记端点，未纳入计算"
+        ]
+      },
+      "boundaries": [
+        "回水量 evt:shop:b5:i3:outflow（流量 [5.2, 5.8]，窗 [38, 44)）经延迟界 [2, 6] 反推源段 [32, 42)，与单代次压力段 segment:P3|b4:32-45 原生重叠 10（归属 new 回路；压力与流量来自独立端）。",
+        "隔离读数 evt:legacy:b2:i1:pressure：M1@s1 窗 [3,6) 时生效接法为 v2（本接件登记 v3）；不跨接法相减、不顶替本档。",
+        "采用 P3（boot 4，单代次）2 条实际回读；仪表自报跨度 [32.8, 33.3]，叠加校准后压力可能区间 [32.6, 33.5]，要求带 [32, 34]，判定 完全包含。",
+        "连续稳定覆盖 [32, 45) 长 13（≥ 最短 13，半开区间）。",
+        "移装/在位由独立本地 mount 见证（P3→new@21）。",
+        "时间解释使用初始时钟误差界 ±3；不同设备时钟域按可能范围对齐，不把请求时刻当作实际切换时刻。"
+      ]
+    }
+  ],
+  "note": "复核仅基于同一回路的原始来件重算；已签收证据按原参数保留，本结果不覆盖任何 signoff。",
+  "id": "RC-fbb41048-d",
+  "schema": "water-bench-recheck/1",
+  "createdAt": "2026-12-07T02:16:28.278Z"
+}

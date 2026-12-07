@@ -1,0 +1,1013 @@
+{
+  "schema": "water-bench-ledger/1",
+  "runId": "shift-2026-12-07T02-16-26",
+  "createdAt": "2026-12-07T02:16:26.936Z",
+  "updatedAt": "2026-12-07T02:16:28.672Z",
+  "parameters": {
+    "shared": {
+      "available": [
+        21,
+        45
+      ],
+      "mount": 4,
+      "oldSpan": 15,
+      "newSpan": 13
+    },
+    "routing": {
+      "old": [
+        1,
+        4
+      ],
+      "new": [
+        2,
+        6
+      ]
+    },
+    "qualified": {
+      "old": [
+        20,
+        28
+      ]
+    },
+    "orders": {
+      "old": {
+        "additional": [
+          28,
+          32
+        ],
+        "timeout": 52
+      },
+      "new": {
+        "threshold": [
+          32,
+          34
+        ],
+        "timeout": 51
+      }
+    },
+    "intervalRule": {
+      "segment": "half-open",
+      "initialClockMargin": 2
+    },
+    "calibration": {
+      "boundsByGauge": {
+        "M1": [
+          -1,
+          1
+        ],
+        "P3": [
+          -0.2,
+          0.2
+        ]
+      },
+      "referenceUnit": "synthetic units",
+      "guardDelayByBranch": {
+        "old": [
+          1,
+          4
+        ],
+        "new": [
+          2,
+          6
+        ]
+      }
+    },
+    "partial": {
+      "oldQualified": [
+        20,
+        28
+      ],
+      "newStandalone": [
+        30,
+        31
+      ],
+      "claimAt": 40
+    },
+    "switch": {
+      "beforeAt": 21,
+      "witness": "independent local mount"
+    }
+  },
+  "parameterDigest": "b6e3223eb84fe801",
+  "orders": {
+    "MO-SHIFT-A": {
+      "id": "MO-SHIFT-A",
+      "kind": "merged-repair",
+      "title": "合并检修领件单（培训室低压水台架·本班）",
+      "createdAtScene": 0,
+      "auditor": "审核员·林",
+      "note": "两张待复验接件分属 old/new 支路，汇入同一回水箱；另有独立旁路已验件同单管理。",
+      "lineItems": [
+        {
+          "orderId": "o67",
+          "fittingId": "F-OLD-V2",
+          "branch": "old",
+          "coupler": "v2",
+          "a": "s1",
+          "b": "out1",
+          "endpoints": [
+            "s1",
+            "out1"
+          ],
+          "workpiece": {
+            "name": "旧支路软接 v2（接件 o67）",
+            "serial": "WP-OLD-067",
+            "claimedTier": [
+              20,
+              28
+            ]
+          },
+          "tiers": [
+            {
+              "id": "old-low",
+              "label": "旧件低档复验（已领取）",
+              "kind": "pressure-tier",
+              "range": [
+                20,
+                28
+              ],
+              "state": "preserved-signed",
+              "signoffId": "SIGN-OLD-LOW-O67-PRESERVED",
+              "auditor": "旧班签收归档（林复核）"
+            },
+            {
+              "id": "old-wide",
+              "label": "旧件较宽段（等回水归属+P3 核缺口）",
+              "kind": "pressure-tier",
+              "range": [
+                28,
+                32
+              ],
+              "requiredSpan": 15,
+              "timeout": 52,
+              "state": "deferred",
+              "deferTo": "next-shift",
+              "deferReason": "new-first 后 P3 在可用窗 [21,45] 内仅剩不足移装+15 稳定覆盖的时间；台账中无 [28,32] 压力回读与对应旧支路回水归属，按承诺顺延下一班，不用新件数据顶替。",
+              "deferredAtScene": 46
+            }
+          ]
+        },
+        {
+          "orderId": "o72",
+          "fittingId": "F-NEW-V3",
+          "branch": "new",
+          "coupler": "v3",
+          "a": "s1",
+          "b": "return",
+          "endpoints": [
+            "s1",
+            "return"
+          ],
+          "workpiece": {
+            "name": "新登记软接 v3（接件 o72，本班新件）",
+            "serial": "WP-NEW-072"
+          },
+          "tiers": [
+            {
+              "id": "new-narrow",
+              "label": "新件窄压力区间 + 最短稳定覆盖",
+              "kind": "pressure-tier",
+              "range": [
+                32,
+                34
+              ],
+              "requiredSpan": 13,
+              "timeout": 51,
+              "state": "signed-full",
+              "signoffId": "SIGN-NEW-NARROW-ALL-02",
+              "auditor": "审核员·林"
+            }
+          ]
+        },
+        {
+          "orderId": "oB9",
+          "fittingId": "F-BYPASS-B9",
+          "branch": "independent",
+          "coupler": "b9",
+          "a": null,
+          "b": null,
+          "endpoints": [],
+          "workpiece": {
+            "name": "独立旁路已验件 b9",
+            "serial": "WP-BYPASS-09"
+          },
+          "tiers": [
+            {
+              "id": "bypass-flow",
+              "label": "独立旁路稳态流量（不占双口表）",
+              "kind": "flow-continuity",
+              "state": "signed-full",
+              "signoffId": "SIGN-BYPASS-FLOW-ALL-01",
+              "auditor": "审核员·林"
+            }
+          ]
+        }
+      ],
+      "updatedAt": "2026-12-07T02:16:28.248Z"
+    }
+  },
+  "proposals": [
+    {
+      "id": "VR-MO-SHIFT-A-new-narrow-mxcn2vsc",
+      "createdAt": "2026-12-07T02:16:26.988Z",
+      "status": "proposed",
+      "orderId": "MO-SHIFT-A",
+      "tierId": "new-narrow",
+      "tierLabel": "新件窄压力区间 + 最短稳定覆盖",
+      "requestedBy": "审核员·林",
+      "note": "新接件 o72 本班申请：P3 双口表两接口实读，给出落入 [32,34] 的窄区间与单代次最短稳定覆盖 13。",
+      "sceneClock": 0
+    }
+  ],
+  "plans": [
+    {
+      "id": "PLAN-MO-SHIFT-A-new-first",
+      "createdAt": "2026-12-07T02:16:27.055Z",
+      "orderId": "MO-SHIFT-A",
+      "decision": "new-first",
+      "recommendedOptionId": "new-first",
+      "options": [
+        {
+          "id": "new-first",
+          "label": "双口表先给新支路",
+          "feasible": true,
+          "assignments": [
+            {
+              "branch": "new",
+              "tier": "new-narrow",
+              "gauge": "P3",
+              "mount": {
+                "from": 21,
+                "to": 25
+              },
+              "measure": {
+                "from": 25,
+                "to": 38
+              },
+              "occupancy": {
+                "from": 21,
+                "to": 38
+              },
+              "fitsAvailable": true
+            },
+            {
+              "branch": "old",
+              "tier": "old-wide",
+              "gauge": "P3",
+              "mount": {
+                "from": 38,
+                "to": 42
+              },
+              "measure": {
+                "from": 42,
+                "to": 57
+              },
+              "occupancy": {
+                "from": 38,
+                "to": 57
+              },
+              "fitsAvailable": false
+            }
+          ]
+        },
+        {
+          "id": "old-first",
+          "label": "双口表先保留给旧支路",
+          "feasible": true,
+          "assignments": [
+            {
+              "branch": "old",
+              "tier": "old-wide",
+              "gauge": "P3",
+              "mount": {
+                "from": 21,
+                "to": 25
+              },
+              "measure": {
+                "from": 25,
+                "to": 40
+              },
+              "occupancy": {
+                "from": 21,
+                "to": 40
+              },
+              "fitsAvailable": true
+            },
+            {
+              "branch": "new",
+              "tier": "new-narrow",
+              "gauge": "P3",
+              "mount": {
+                "from": 40,
+                "to": 44
+              },
+              "measure": {
+                "from": 44,
+                "to": 57
+              },
+              "occupancy": {
+                "from": 40,
+                "to": 57
+              },
+              "fitsAvailable": false
+            }
+          ]
+        }
+      ],
+      "simultaneousConflicts": [
+        {
+          "gauge": "P3",
+          "a": {
+            "branch": "new",
+            "window": {
+              "from": 21,
+              "to": 38
+            }
+          },
+          "b": {
+            "branch": "old",
+            "window": {
+              "from": 21,
+              "to": 40
+            }
+          },
+          "overlap": {
+            "from": 21,
+            "to": 38
+          }
+        }
+      ],
+      "reasons": [
+        "合用双口表 P3 本班可用窗 [21, 45]（长 24），一次移装 4，新件最短稳定覆盖 13、旧件较宽段 15，两路完整需求合计 36 > 24，不能同时承诺。",
+        "若 P3 先给旧支路（old-first），旧较宽段可在窗内完成，但新支路排到 57 才结束，超出可用窗末 45，且新件时限 51 早于旧件 52。",
+        "新件在无 P3 时只能提交粗独立证据，其可能区间 [30, 31] 对要求带 [32, 34] 的判定：不覆盖（缺口 2），无法当场完成窄区间要求。",
+        "若 P3 先给新支路（new-first），新件单代次稳定段可达 13 并由 P3 校准（±0.2）给出窄区间；旧件已领取的低档 [20, 28] 原样保留，较宽段 [28, 32] 所需的移装+15 稳定覆盖在新件之后超出本班窗口，登记为顺延承诺，不与新件争抢表时。",
+        "同一表计时间不两次承诺：实际计划只采用 new-first 的不重叠占用；simultaneous 方案检出 1 处冲突。"
+      ],
+      "promises": [
+        {
+          "id": "PROMISE-NEW-THIS-SHIFT",
+          "branch": "new",
+          "tier": "new-narrow",
+          "fulfillable": true,
+          "window": {
+            "from": 21,
+            "to": 38
+          },
+          "requirement": {
+            "range": [
+              32,
+              34
+            ],
+            "stableSpan": 13,
+            "timeout": 51
+          }
+        },
+        {
+          "id": "PROMISE-OLD-WIDE-DEFERRED",
+          "branch": "old",
+          "tier": "old-wide",
+          "fulfillableThisShift": false,
+          "deferredTo": "next-shift",
+          "needed": {
+            "mount": 4,
+            "stableSpan": 15,
+            "range": [
+              28,
+              32
+            ],
+            "timeout": 52
+          },
+          "preserved": [
+            "old-low"
+          ]
+        },
+        {
+          "id": "PROMISE-BYPASS-INDEPENDENT",
+          "branch": "independent",
+          "tier": "bypass-flow",
+          "fulfillable": true,
+          "usesGauge": false,
+          "note": "独立旁路证据来自独立流量端，不参与 P3 竞争，不被本次排程冻结。"
+        }
+      ],
+      "selectedWindows": [
+        {
+          "gauge": "P3",
+          "branch": "new",
+          "tier": "new-narrow",
+          "occupancy": {
+            "from": 21,
+            "to": 38
+          }
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-5ff87f1c",
+      "createdAt": "2026-12-07T02:16:27.090Z",
+      "orderId": "MO-SHIFT-A",
+      "decision": "new-first",
+      "recommendedOptionId": "new-first",
+      "schedule": {
+        "available": [
+          21,
+          45
+        ],
+        "mount": 4,
+        "newSpan": 13,
+        "oldSpan": 15,
+        "availableLength": 24,
+        "totalP3Demand": 36,
+        "options": [
+          {
+            "id": "new-first",
+            "label": "双口表先给新支路",
+            "selected": true,
+            "assignments": [
+              {
+                "branch": "new",
+                "tier": "new-narrow",
+                "gauge": "P3",
+                "mount": {
+                  "from": 21,
+                  "to": 25
+                },
+                "measure": {
+                  "from": 25,
+                  "to": 38
+                },
+                "occupancy": {
+                  "from": 21,
+                  "to": 38
+                },
+                "fitsAvailable": true
+              },
+              {
+                "branch": "old",
+                "tier": "old-wide",
+                "gauge": "P3",
+                "mount": {
+                  "from": 38,
+                  "to": 42
+                },
+                "measure": {
+                  "from": 42,
+                  "to": 57
+                },
+                "occupancy": {
+                  "from": 38,
+                  "to": 57
+                },
+                "fitsAvailable": false
+              }
+            ],
+            "feasible": true,
+            "oldWideFits": false,
+            "totalP3Demand": 36,
+            "availableLength": 24
+          },
+          {
+            "id": "old-first",
+            "label": "双口表先保留给旧支路",
+            "selected": false,
+            "assignments": [
+              {
+                "branch": "old",
+                "tier": "old-wide",
+                "gauge": "P3",
+                "mount": {
+                  "from": 21,
+                  "to": 25
+                },
+                "measure": {
+                  "from": 25,
+                  "to": 40
+                },
+                "occupancy": {
+                  "from": 21,
+                  "to": 40
+                },
+                "fitsAvailable": true
+              },
+              {
+                "branch": "new",
+                "tier": "new-narrow",
+                "gauge": "P3",
+                "mount": {
+                  "from": 40,
+                  "to": 44
+                },
+                "measure": {
+                  "from": 44,
+                  "to": 57
+                },
+                "occupancy": {
+                  "from": 40,
+                  "to": 57
+                },
+                "fitsAvailable": false
+              }
+            ],
+            "feasible": true,
+            "newFitsAfterOld": false,
+            "totalP3Demand": 36,
+            "availableLength": 24
+          }
+        ],
+        "simultaneousConflicts": [
+          {
+            "gauge": "P3",
+            "a": {
+              "branch": "new",
+              "window": {
+                "from": 21,
+                "to": 38
+              }
+            },
+            "b": {
+              "branch": "old",
+              "window": {
+                "from": 21,
+                "to": 40
+              }
+            },
+            "overlap": {
+              "from": 21,
+              "to": 38
+            }
+          }
+        ]
+      },
+      "fallbackVerdict": {
+        "meets": false,
+        "inside": false,
+        "width": 1,
+        "requiredWidth": 2,
+        "narrower": true,
+        "gap": 2
+      },
+      "reasons": [
+        "合用双口表 P3 本班可用窗 [21, 45]（长 24），一次移装 4，新件最短稳定覆盖 13、旧件较宽段 15，两路完整需求合计 36 > 24，不能同时承诺。",
+        "若 P3 先给旧支路（old-first），旧较宽段可在窗内完成，但新支路排到 57 才结束，超出可用窗末 45，且新件时限 51 早于旧件 52。",
+        "新件在无 P3 时只能提交粗独立证据，其可能区间 [30, 31] 对要求带 [32, 34] 的判定：不覆盖（缺口 2），无法当场完成窄区间要求。",
+        "若 P3 先给新支路（new-first），新件单代次稳定段可达 13 并由 P3 校准（±0.2）给出窄区间；旧件已领取的低档 [20, 28] 原样保留，较宽段 [28, 32] 所需的移装+15 稳定覆盖在新件之后超出本班窗口，登记为顺延承诺，不与新件争抢表时。",
+        "同一表计时间不两次承诺：实际计划只采用 new-first 的不重叠占用；simultaneous 方案检出 1 处冲突。"
+      ],
+      "promises": [
+        {
+          "id": "PROMISE-NEW-THIS-SHIFT",
+          "branch": "new",
+          "tier": "new-narrow",
+          "fulfillable": true,
+          "window": {
+            "from": 21,
+            "to": 38
+          },
+          "requirement": {
+            "range": [
+              32,
+              34
+            ],
+            "stableSpan": 13,
+            "timeout": 51
+          }
+        },
+        {
+          "id": "PROMISE-OLD-WIDE-DEFERRED",
+          "branch": "old",
+          "tier": "old-wide",
+          "fulfillableThisShift": false,
+          "deferredTo": "next-shift",
+          "needed": {
+            "mount": 4,
+            "stableSpan": 15,
+            "range": [
+              28,
+              32
+            ],
+            "timeout": 52
+          },
+          "preserved": [
+            "old-low"
+          ]
+        },
+        {
+          "id": "PROMISE-BYPASS-INDEPENDENT",
+          "branch": "independent",
+          "tier": "bypass-flow",
+          "fulfillable": true,
+          "usesGauge": false,
+          "note": "独立旁路证据来自独立流量端，不参与 P3 竞争，不被本次排程冻结。"
+        }
+      ]
+    }
+  ],
+  "signoffs": [
+    {
+      "id": "SIGN-NEW-NARROW-PARTIAL-01",
+      "path": "signoffs/SIGN-NEW-NARROW-PARTIAL-01.json",
+      "orderId": "MO-SHIFT-A",
+      "tierId": "new-narrow",
+      "scope": "partial",
+      "status": "signed",
+      "signedAt": "2026-12-07T02:16:27.359Z",
+      "parameterDigest": "b6e3223eb84fe801"
+    },
+    {
+      "id": "SIGN-OLD-LOW-O67-PRESERVED",
+      "path": "signoffs/SIGN-OLD-LOW-O67-PRESERVED.json",
+      "orderId": "MO-SHIFT-A",
+      "tierId": "old-low",
+      "scope": "all",
+      "status": "signed",
+      "signedAt": "2026-12-07T02:16:27.749Z",
+      "parameterDigest": "b6e3223eb84fe801"
+    },
+    {
+      "id": "SIGN-BYPASS-FLOW-ALL-01",
+      "path": "signoffs/SIGN-BYPASS-FLOW-ALL-01.json",
+      "orderId": "MO-SHIFT-A",
+      "tierId": "bypass-flow",
+      "scope": "all",
+      "status": "signed",
+      "signedAt": "2026-12-07T02:16:27.847Z",
+      "parameterDigest": "b6e3223eb84fe801"
+    },
+    {
+      "id": "SIGN-NEW-NARROW-ALL-02",
+      "path": "signoffs/SIGN-NEW-NARROW-ALL-02.json",
+      "orderId": "MO-SHIFT-A",
+      "tierId": "new-narrow",
+      "scope": "all",
+      "status": "signed",
+      "signedAt": "2026-12-07T02:16:28.136Z",
+      "parameterDigest": "b6e3223eb84fe801"
+    }
+  ],
+  "rechecks": [
+    {
+      "id": "RC-fbb41048-d",
+      "path": "rechecks/RC-fbb41048-d.json",
+      "orderId": "MO-SHIFT-A",
+      "tierId": "new-narrow",
+      "basedOnSignoff": {
+        "id": "SIGN-NEW-NARROW-ALL-02",
+        "parameterDigest": "b6e3223eb84fe801"
+      }
+    },
+    {
+      "id": "RC-7e604155-0",
+      "path": "rechecks/RC-7e604155-0.json",
+      "orderId": "MO-SHIFT-A",
+      "tierId": "old-wide",
+      "basedOnSignoff": null
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-07T02:16:26.957Z",
+      "seq": 1,
+      "kind": "workbench-connect",
+      "devices": [
+        "legacy",
+        "dual",
+        "fittings",
+        "shop",
+        "handover"
+      ],
+      "ports": {
+        "controller": 34549,
+        "devices": {
+          "legacy": {
+            "mode": "line",
+            "port": 33005
+          },
+          "dual": {
+            "mode": "binary",
+            "port": 33399
+          },
+          "fittings": {
+            "mode": "udp",
+            "port": 50209
+          },
+          "shop": {
+            "mode": "line",
+            "port": 36889
+          },
+          "handover": {
+            "mode": "binary",
+            "port": 39347
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-12-07T02:16:27.005Z",
+      "seq": 2,
+      "kind": "proposal-delivered",
+      "proposalId": "VR-MO-SHIFT-A-new-narrow-mxcn2vsc",
+      "terminalBoot": 6,
+      "receiptAt": 0
+    },
+    {
+      "at": "2026-12-07T02:16:27.113Z",
+      "seq": 3,
+      "kind": "plan-decided",
+      "orderId": "MO-SHIFT-A",
+      "decision": "new-first",
+      "conflicts": 1
+    },
+    {
+      "at": "2026-12-07T02:16:27.205Z",
+      "seq": 4,
+      "kind": "link-close",
+      "device": "dual"
+    },
+    {
+      "at": "2026-12-07T02:16:27.216Z",
+      "seq": 5,
+      "kind": "device-recovered",
+      "device": "dual",
+      "attempt": 0,
+      "sync": {
+        "id": "dual",
+        "events": 0,
+        "gap": false,
+        "boot": 3
+      }
+    },
+    {
+      "at": "2026-12-07T02:16:27.283Z",
+      "seq": 6,
+      "kind": "sign-delivered",
+      "signoffId": "SIGN-NEW-NARROW-PARTIAL-01",
+      "terminalBoot": 6,
+      "receiptAt": 30
+    },
+    {
+      "at": "2026-12-07T02:16:27.441Z",
+      "seq": 7,
+      "kind": "sign-recorded",
+      "signoffId": "SIGN-NEW-NARROW-PARTIAL-01",
+      "scope": "partial",
+      "tierId": "new-narrow",
+      "evidenceCount": 4,
+      "terminal": {
+        "ok": true,
+        "receiptAt": 30,
+        "boot": 6,
+        "type": "received",
+        "sceneClock": 30
+      }
+    },
+    {
+      "at": "2026-12-07T02:16:27.567Z",
+      "seq": 8,
+      "kind": "generation-gap",
+      "device": "dual",
+      "fromBoot": 3,
+      "toBoot": 4,
+      "gap": true,
+      "protocolGap": false
+    },
+    {
+      "at": "2026-12-07T02:16:27.627Z",
+      "seq": 9,
+      "kind": "device-recovered",
+      "device": "dual",
+      "attempt": 0,
+      "sync": {
+        "id": "dual",
+        "gap": true,
+        "boot": 4,
+        "events": 0
+      }
+    },
+    {
+      "at": "2026-12-07T02:16:27.745Z",
+      "seq": 10,
+      "kind": "analysis-run",
+      "orderId": "MO-SHIFT-A",
+      "overrides": null,
+      "verdicts": {
+        "partial": 2,
+        "satisfied": 2
+      }
+    },
+    {
+      "at": "2026-12-07T02:16:27.800Z",
+      "seq": 11,
+      "kind": "old-low-preserved",
+      "signoffId": "SIGN-OLD-LOW-O67-PRESERVED",
+      "claimUid": "evt:handover:b6:i1:claim"
+    },
+    {
+      "at": "2026-12-07T02:16:27.824Z",
+      "seq": 12,
+      "kind": "sign-delivered",
+      "signoffId": "SIGN-BYPASS-FLOW-ALL-01",
+      "terminalBoot": 6,
+      "receiptAt": 46
+    },
+    {
+      "at": "2026-12-07T02:16:27.879Z",
+      "seq": 13,
+      "kind": "sign-recorded",
+      "signoffId": "SIGN-BYPASS-FLOW-ALL-01",
+      "scope": "all",
+      "tierId": "bypass-flow",
+      "evidenceCount": 1,
+      "terminal": {
+        "ok": true,
+        "receiptAt": 46,
+        "boot": 6,
+        "type": "received",
+        "sceneClock": 46
+      }
+    },
+    {
+      "at": "2026-12-07T02:16:28.012Z",
+      "seq": 14,
+      "kind": "link-close",
+      "device": "handover"
+    },
+    {
+      "at": "2026-12-07T02:16:28.014Z",
+      "seq": 15,
+      "kind": "device-recovered",
+      "device": "handover",
+      "attempt": 0,
+      "sync": {
+        "id": "handover",
+        "events": 0,
+        "gap": false,
+        "boot": 6
+      }
+    },
+    {
+      "at": "2026-12-07T02:16:28.061Z",
+      "seq": 16,
+      "kind": "sign-delivered",
+      "signoffId": "SIGN-NEW-NARROW-ALL-02",
+      "terminalBoot": 6,
+      "receiptAt": 46
+    },
+    {
+      "at": "2026-12-07T02:16:28.209Z",
+      "seq": 17,
+      "kind": "sign-recorded",
+      "signoffId": "SIGN-NEW-NARROW-ALL-02",
+      "scope": "all",
+      "tierId": "new-narrow",
+      "evidenceCount": 7,
+      "terminal": {
+        "ok": true,
+        "receiptAt": 46,
+        "boot": 6,
+        "type": "received",
+        "sceneClock": 46
+      }
+    },
+    {
+      "at": "2026-12-07T02:16:28.262Z",
+      "seq": 18,
+      "kind": "tier-deferred",
+      "orderId": "MO-SHIFT-A",
+      "tierId": "old-wide",
+      "deferTo": "next-shift",
+      "reason": "new-first 后 P3 在可用窗 [21,45] 内仅剩不足移装+15 稳定覆盖的时间；台账中无 [28,32] 压力回读与对应旧支路回水归属，按承诺顺延下一班，不用新件数据顶替。",
+      "sceneClock": 46
+    },
+    {
+      "at": "2026-12-07T02:16:28.296Z",
+      "seq": 19,
+      "kind": "recheck-run",
+      "orderId": "MO-SHIFT-A",
+      "tierId": "new-narrow",
+      "clockMargin": 3,
+      "assembly": true,
+      "recheckId": "RC-fbb41048-d"
+    },
+    {
+      "at": "2026-12-07T02:16:28.434Z",
+      "seq": 20,
+      "kind": "recheck-run",
+      "orderId": "MO-SHIFT-A",
+      "tierId": "old-wide",
+      "clockMargin": 3,
+      "assembly": true,
+      "recheckId": "RC-7e604155-0"
+    },
+    {
+      "at": "2026-12-07T02:16:28.512Z",
+      "seq": 21,
+      "kind": "device-recovered",
+      "device": "legacy",
+      "attempt": 0,
+      "sync": {
+        "id": "legacy",
+        "events": 0,
+        "gap": false,
+        "boot": 2
+      }
+    },
+    {
+      "at": "2026-12-07T02:16:28.559Z",
+      "seq": 22,
+      "kind": "device-recovered",
+      "device": "dual",
+      "attempt": 0,
+      "sync": {
+        "id": "dual",
+        "events": 0,
+        "gap": false,
+        "boot": 4
+      }
+    },
+    {
+      "at": "2026-12-07T02:16:28.582Z",
+      "seq": 23,
+      "kind": "device-recovered",
+      "device": "fittings",
+      "attempt": 0,
+      "sync": {
+        "id": "fittings",
+        "events": 0,
+        "gap": false,
+        "boot": 4
+      }
+    },
+    {
+      "at": "2026-12-07T02:16:28.599Z",
+      "seq": 24,
+      "kind": "device-recovered",
+      "device": "shop",
+      "attempt": 0,
+      "sync": {
+        "id": "shop",
+        "events": 0,
+        "gap": false,
+        "boot": 5
+      }
+    },
+    {
+      "at": "2026-12-07T02:16:28.617Z",
+      "seq": 25,
+      "kind": "device-recovered",
+      "device": "handover",
+      "attempt": 0,
+      "sync": {
+        "id": "handover",
+        "events": 0,
+        "gap": false,
+        "boot": 6
+      }
+    },
+    {
+      "at": "2026-12-07T02:16:28.633Z",
+      "seq": 26,
+      "kind": "reconcile",
+      "links": [
+        "legacy",
+        "dual",
+        "fittings",
+        "shop",
+        "handover"
+      ],
+      "gaps": 1
+    },
+    {
+      "at": "2026-12-07T02:16:28.656Z",
+      "seq": 27,
+      "kind": "link-close",
+      "device": "fittings"
+    },
+    {
+      "at": "2026-12-07T02:16:28.656Z",
+      "seq": 28,
+      "kind": "link-close",
+      "device": "handover"
+    },
+    {
+      "at": "2026-12-07T02:16:28.656Z",
+      "seq": 29,
+      "kind": "link-close",
+      "device": "shop"
+    },
+    {
+      "at": "2026-12-07T02:16:28.656Z",
+      "seq": 30,
+      "kind": "link-close",
+      "device": "dual"
+    },
+    {
+      "at": "2026-12-07T02:16:28.656Z",
+      "seq": 31,
+      "kind": "link-close",
+      "device": "legacy"
+    }
+  ]
+}

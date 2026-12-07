@@ -1,0 +1,476 @@
+{
+  "id": "SIGN-NEW-NARROW-ALL-02",
+  "orderId": "MO-SHIFT-A",
+  "mergedOrderTitle": "合并检修领件单（培训室低压水台架·本班）",
+  "lineOrderId": "o72",
+  "fittingId": "F-NEW-V3",
+  "branch": "new",
+  "coupler": "v3",
+  "tierId": "new-narrow",
+  "workpiece": {
+    "name": "新登记软接 v3（接件 o72，本班新件）",
+    "serial": "WP-NEW-072"
+  },
+  "tier": {
+    "id": "new-narrow",
+    "label": "新件窄压力区间 + 最短稳定覆盖",
+    "requiredRange": [
+      32,
+      34
+    ],
+    "requiredSpan": 13
+  },
+  "scope": "all",
+  "auditor": "审核员·林",
+  "note": "boot4 单代次 [32,45) 连续覆盖 13；P3 校准后压力可能带落入 [32,34]；新支路回水段经延迟界与该段核心重叠。",
+  "sceneClock": 46,
+  "signedAtScene": 46,
+  "parametersSnapshot": {
+    "shared": {
+      "available": [
+        21,
+        45
+      ],
+      "mount": 4,
+      "oldSpan": 15,
+      "newSpan": 13
+    },
+    "routing": {
+      "old": [
+        1,
+        4
+      ],
+      "new": [
+        2,
+        6
+      ]
+    },
+    "qualified": {
+      "old": [
+        20,
+        28
+      ]
+    },
+    "orders": {
+      "old": {
+        "additional": [
+          28,
+          32
+        ],
+        "timeout": 52
+      },
+      "new": {
+        "threshold": [
+          32,
+          34
+        ],
+        "timeout": 51
+      }
+    },
+    "intervalRule": {
+      "segment": "half-open",
+      "initialClockMargin": 2
+    },
+    "calibration": {
+      "boundsByGauge": {
+        "M1": [
+          -1,
+          1
+        ],
+        "P3": [
+          -0.2,
+          0.2
+        ]
+      },
+      "referenceUnit": "synthetic units",
+      "guardDelayByBranch": {
+        "old": [
+          1,
+          4
+        ],
+        "new": [
+          2,
+          6
+        ]
+      }
+    },
+    "partial": {
+      "oldQualified": [
+        20,
+        28
+      ],
+      "newStandalone": [
+        30,
+        31
+      ],
+      "claimAt": 40
+    },
+    "switch": {
+      "beforeAt": 21,
+      "witness": "independent local mount"
+    }
+  },
+  "parameterDigest": "b6e3223eb84fe801",
+  "analysisVerdict": "satisfied",
+  "coverage": {
+    "verifiedInterval": [
+      32.6,
+      33.5
+    ],
+    "nominalInterval": [
+      32.8,
+      33.3
+    ],
+    "tierCheck": {
+      "meets": true,
+      "inside": true,
+      "width": 0.9,
+      "requiredWidth": 2,
+      "narrower": true,
+      "gap": 0
+    },
+    "stability": {
+      "requiredSpan": 13,
+      "bestGeneration": "P3|b4",
+      "longest": {
+        "from": 32,
+        "to": 45,
+        "length": 13
+      },
+      "met": true
+    },
+    "attributions": [
+      {
+        "status": "attributed",
+        "flowUid": "evt:shop:b5:i3:outflow",
+        "sourceWindow": {
+          "from": 32,
+          "to": 42
+        },
+        "matches": [
+          {
+            "pressureUid": "segment:P3|b3:25-32",
+            "memberUids": [
+              "evt:dual:b3:i3:pressure",
+              "evt:dual:b3:i4:pressure"
+            ],
+            "generation": 3,
+            "overlap": null,
+            "sourceWindow": {
+              "from": 32,
+              "to": 42
+            }
+          },
+          {
+            "pressureUid": "segment:P3|b4:32-45",
+            "memberUids": [
+              "evt:dual:b4:i1:pressure",
+              "evt:dual:b4:i2:pressure"
+            ],
+            "generation": 4,
+            "overlap": {
+              "from": 32,
+              "to": 42,
+              "length": 10
+            },
+            "sourceWindow": {
+              "from": 32,
+              "to": 42
+            }
+          }
+        ]
+      }
+    ],
+    "independentSegments": [
+      {
+        "kind": "return-flow-attributed",
+        "flowUid": "evt:shop:b5:i3:outflow",
+        "branch": "new",
+        "flowWindow": {
+          "from": 38,
+          "to": 44
+        },
+        "sourceWindow": {
+          "from": 32,
+          "to": 42
+        },
+        "overlap": {
+          "from": 32,
+          "to": 42,
+          "length": 10
+        },
+        "matchedSegment": "segment:P3|b4:32-45",
+        "generation": 4
+      }
+    ],
+    "closure": {
+      "closed": true,
+      "reasons": [],
+      "warnings": [
+        "1 条压力读数虽落在同名端点，但产生于另一接法代次，已隔离不计入本档（共享供水节点/换通道时尤其需要）",
+        "1 条压力读数的节点不属于本接件登记端点，未纳入计算"
+      ]
+    },
+    "boundaries": [
+      "回水量 evt:shop:b5:i3:outflow（流量 [5.2, 5.8]，窗 [38, 44)）经延迟界 [2, 6] 反推源段 [32, 42)，与单代次压力段 segment:P3|b4:32-45 原生重叠 10（归属 new 回路；压力与流量来自独立端）。",
+      "隔离读数 evt:legacy:b2:i1:pressure：M1@s1 窗 [3,6) 时生效接法为 v2（本接件登记 v3）；不跨接法相减、不顶替本档。",
+      "采用 P3（boot 4，单代次）2 条实际回读；仪表自报跨度 [32.8, 33.3]，叠加校准后压力可能区间 [32.6, 33.5]，要求带 [32, 34]，判定 完全包含。",
+      "连续稳定覆盖 [32, 45) 长 13（≥ 最短 13，半开区间）。",
+      "移装/在位由独立本地 mount 见证（P3→new@21）。",
+      "时间解释使用初始时钟误差界 ±2；不同设备时钟域按可能范围对齐，不把请求时刻当作实际切换时刻。"
+    ]
+  },
+  "devices": [
+    {
+      "device": "dual",
+      "kinds": [
+        "pressure",
+        "mount"
+      ],
+      "boots": [
+        3,
+        4
+      ],
+      "gauges": [
+        "P3"
+      ]
+    },
+    {
+      "device": "fittings",
+      "kinds": [
+        "port"
+      ],
+      "boots": [
+        4
+      ],
+      "gauges": []
+    },
+    {
+      "device": "shop",
+      "kinds": [
+        "outflow"
+      ],
+      "boots": [
+        5
+      ],
+      "gauges": []
+    }
+  ],
+  "workpieces": [
+    {
+      "lineOrderId": "o72",
+      "fittingId": "F-NEW-V3",
+      "coupler": "v3",
+      "branch": "new",
+      "workpiece": {
+        "name": "新登记软接 v3（接件 o72，本班新件）",
+        "serial": "WP-NEW-072"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "uid": "evt:dual:b3:i3:pressure",
+      "device": "dual",
+      "kind": "pressure",
+      "boot": 3,
+      "index": 3,
+      "body": {
+        "node": "s1",
+        "gauge": "P3",
+        "boot": 3,
+        "from": 25,
+        "to": 28,
+        "lo": 33.2,
+        "hi": 33.5,
+        "channel": "CH1"
+      }
+    },
+    {
+      "uid": "evt:fittings:b4:i3:port",
+      "device": "fittings",
+      "kind": "port",
+      "boot": 4,
+      "index": 3,
+      "body": {
+        "junction": "J1",
+        "a": "s1",
+        "b": "return",
+        "coupler": "v3",
+        "actualAt": 21,
+        "channelA": "CH1",
+        "channelB": "CH2"
+      }
+    },
+    {
+      "uid": "evt:dual:b3:i4:pressure",
+      "device": "dual",
+      "kind": "pressure",
+      "boot": 3,
+      "index": 4,
+      "body": {
+        "node": "return",
+        "gauge": "P3",
+        "boot": 3,
+        "from": 28,
+        "to": 32,
+        "lo": 32.9,
+        "hi": 33.2,
+        "channel": "CH2"
+      }
+    },
+    {
+      "uid": "evt:dual:b4:i1:pressure",
+      "device": "dual",
+      "kind": "pressure",
+      "boot": 4,
+      "index": 1,
+      "body": {
+        "node": "s1",
+        "gauge": "P3",
+        "boot": 4,
+        "from": 32,
+        "to": 39,
+        "lo": 33,
+        "hi": 33.3,
+        "channel": "CH1"
+      }
+    },
+    {
+      "uid": "evt:dual:b4:i2:pressure",
+      "device": "dual",
+      "kind": "pressure",
+      "boot": 4,
+      "index": 2,
+      "body": {
+        "node": "return",
+        "gauge": "P3",
+        "boot": 4,
+        "from": 39,
+        "to": 45,
+        "lo": 32.8,
+        "hi": 33.1,
+        "channel": "CH2"
+      }
+    },
+    {
+      "uid": "evt:dual:b3:i2:mount",
+      "device": "dual",
+      "kind": "mount",
+      "boot": 3,
+      "index": 2,
+      "body": {
+        "gauge": "P3",
+        "branch": "new",
+        "inPlace": true,
+        "at": 21,
+        "channels": {
+          "a": "CH1",
+          "b": "CH2"
+        },
+        "witness": "independent local mount"
+      }
+    },
+    {
+      "uid": "evt:shop:b5:i3:outflow",
+      "device": "shop",
+      "kind": "outflow",
+      "boot": 5,
+      "index": 3,
+      "body": {
+        "branch": "new",
+        "min": 5.2,
+        "max": 5.8,
+        "from": 38,
+        "to": 44
+      }
+    }
+  ],
+  "evidenceTimeRanges": [
+    {
+      "uid": "evt:dual:b3:i3:pressure",
+      "kind": "pressure",
+      "device": "dual",
+      "boot": 3,
+      "field": {
+        "from": 25,
+        "to": 28
+      },
+      "at": 28
+    },
+    {
+      "uid": "evt:fittings:b4:i3:port",
+      "kind": "port",
+      "device": "fittings",
+      "boot": 4,
+      "field": {
+        "at": 21
+      },
+      "at": 21
+    },
+    {
+      "uid": "evt:dual:b3:i4:pressure",
+      "kind": "pressure",
+      "device": "dual",
+      "boot": 3,
+      "field": {
+        "from": 28,
+        "to": 32
+      },
+      "at": 30
+    },
+    {
+      "uid": "evt:dual:b4:i1:pressure",
+      "kind": "pressure",
+      "device": "dual",
+      "boot": 4,
+      "field": {
+        "from": 32,
+        "to": 39
+      },
+      "at": 35
+    },
+    {
+      "uid": "evt:dual:b4:i2:pressure",
+      "kind": "pressure",
+      "device": "dual",
+      "boot": 4,
+      "field": {
+        "from": 39,
+        "to": 45
+      },
+      "at": 42
+    },
+    {
+      "uid": "evt:dual:b3:i2:mount",
+      "kind": "mount",
+      "device": "dual",
+      "boot": 3,
+      "field": {
+        "at": 21
+      },
+      "at": 21
+    },
+    {
+      "uid": "evt:shop:b5:i3:outflow",
+      "kind": "outflow",
+      "device": "shop",
+      "boot": 5,
+      "field": {
+        "from": 38,
+        "to": 44
+      },
+      "at": 45
+    }
+  ],
+  "terminalDelivery": {
+    "ok": true,
+    "receiptAt": 46,
+    "boot": 6,
+    "type": "received",
+    "sceneClock": 46
+  },
+  "preserved": false,
+  "schema": "water-bench-signoff/1",
+  "signedAt": "2026-12-07T02:16:28.136Z"
+}

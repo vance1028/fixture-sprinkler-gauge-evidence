@@ -1,0 +1,215 @@
+{
+  "id": "SIGN-BYPASS-FLOW-ALL-01",
+  "orderId": "MO-SHIFT-A",
+  "mergedOrderTitle": "合并检修领件单（培训室低压水台架·本班）",
+  "lineOrderId": "oB9",
+  "fittingId": "F-BYPASS-B9",
+  "branch": "independent",
+  "coupler": "b9",
+  "tierId": "bypass-flow",
+  "workpiece": {
+    "name": "独立旁路已验件 b9",
+    "serial": "WP-BYPASS-09"
+  },
+  "tier": {
+    "id": "bypass-flow",
+    "label": "独立旁路稳态流量（不占双口表）",
+    "requiredRange": null,
+    "requiredSpan": null
+  },
+  "scope": "all",
+  "auditor": "审核员·林",
+  "note": "独立旁路流量端稳态 min=max=4 @[20,25]，独立回路证据，不受 P3 排程冻结。",
+  "sceneClock": 46,
+  "signedAtScene": 46,
+  "parametersSnapshot": {
+    "shared": {
+      "available": [
+        21,
+        45
+      ],
+      "mount": 4,
+      "oldSpan": 15,
+      "newSpan": 13
+    },
+    "routing": {
+      "old": [
+        1,
+        4
+      ],
+      "new": [
+        2,
+        6
+      ]
+    },
+    "qualified": {
+      "old": [
+        20,
+        28
+      ]
+    },
+    "orders": {
+      "old": {
+        "additional": [
+          28,
+          32
+        ],
+        "timeout": 52
+      },
+      "new": {
+        "threshold": [
+          32,
+          34
+        ],
+        "timeout": 51
+      }
+    },
+    "intervalRule": {
+      "segment": "half-open",
+      "initialClockMargin": 2
+    },
+    "calibration": {
+      "boundsByGauge": {
+        "M1": [
+          -1,
+          1
+        ],
+        "P3": [
+          -0.2,
+          0.2
+        ]
+      },
+      "referenceUnit": "synthetic units",
+      "guardDelayByBranch": {
+        "old": [
+          1,
+          4
+        ],
+        "new": [
+          2,
+          6
+        ]
+      }
+    },
+    "partial": {
+      "oldQualified": [
+        20,
+        28
+      ],
+      "newStandalone": [
+        30,
+        31
+      ],
+      "claimAt": 40
+    },
+    "switch": {
+      "beforeAt": 21,
+      "witness": "independent local mount"
+    }
+  },
+  "parameterDigest": "b6e3223eb84fe801",
+  "analysisVerdict": "satisfied",
+  "coverage": {
+    "verifiedInterval": null,
+    "nominalInterval": null,
+    "tierCheck": null,
+    "stability": null,
+    "attributions": [
+      {
+        "status": "independent",
+        "flowUid": "evt:shop:b5:i2:outflow",
+        "sourceWindow": {
+          "from": 20,
+          "to": 25
+        },
+        "matches": []
+      }
+    ],
+    "independentSegments": [
+      {
+        "kind": "flow-steady",
+        "uid": "evt:shop:b5:i2:outflow",
+        "branch": "independent",
+        "flow": 4,
+        "window": {
+          "from": 20,
+          "to": 25
+        },
+        "status": "independent"
+      }
+    ],
+    "closure": {
+      "closed": true,
+      "reasons": [
+        "独立流量端自证回路段，分支标签与登记一致"
+      ],
+      "warnings": []
+    },
+    "boundaries": [
+      "独立支路 independent 的流量端给出 min=max=4 的稳态段 [20, 25)，不经过合用双口表。"
+    ]
+  },
+  "devices": [
+    {
+      "device": "shop",
+      "kinds": [
+        "outflow"
+      ],
+      "boots": [
+        5
+      ],
+      "gauges": []
+    }
+  ],
+  "workpieces": [
+    {
+      "lineOrderId": "oB9",
+      "fittingId": "F-BYPASS-B9",
+      "coupler": "b9",
+      "branch": "independent",
+      "workpiece": {
+        "name": "独立旁路已验件 b9",
+        "serial": "WP-BYPASS-09"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "uid": "evt:shop:b5:i2:outflow",
+      "device": "shop",
+      "kind": "outflow",
+      "boot": 5,
+      "index": 2,
+      "body": {
+        "branch": "independent",
+        "min": 4,
+        "max": 4,
+        "from": 20,
+        "to": 25
+      }
+    }
+  ],
+  "evidenceTimeRanges": [
+    {
+      "uid": "evt:shop:b5:i2:outflow",
+      "kind": "outflow",
+      "device": "shop",
+      "boot": 5,
+      "field": {
+        "from": 20,
+        "to": 25
+      },
+      "at": 26
+    }
+  ],
+  "terminalDelivery": {
+    "ok": true,
+    "receiptAt": 46,
+    "boot": 6,
+    "type": "received",
+    "sceneClock": 46
+  },
+  "preserved": false,
+  "schema": "water-bench-signoff/1",
+  "signedAt": "2026-12-07T02:16:27.847Z"
+}

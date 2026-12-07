@@ -1,0 +1,317 @@
+{
+  "id": "SIGN-OLD-LOW-O67-PRESERVED",
+  "orderId": "MO-SHIFT-A",
+  "mergedOrderTitle": "合并检修领件单（培训室低压水台架·本班）",
+  "lineOrderId": "o67",
+  "fittingId": "F-OLD-V2",
+  "branch": "old",
+  "coupler": "v2",
+  "tierId": "old-low",
+  "workpiece": {
+    "name": "旧支路软接 v2（待复验接件 o67）",
+    "serial": "WP-OLD-067"
+  },
+  "tier": {
+    "id": "old-low",
+    "label": "旧件低档复验（已领取）",
+    "requiredRange": [
+      20,
+      28
+    ],
+    "requiredSpan": null
+  },
+  "scope": "all",
+  "auditor": "旧班签收归档（林复核）",
+  "note": "本班开始前签收终端已收到 o67 的低档 claim（phase=received，场景钟 20）；按原参数原样保留，不参与本班重新判定。",
+  "sceneClock": 20,
+  "parametersSnapshot": {
+    "shared": {
+      "available": [
+        21,
+        45
+      ],
+      "mount": 4,
+      "oldSpan": 15,
+      "newSpan": 13
+    },
+    "routing": {
+      "old": [
+        1,
+        4
+      ],
+      "new": [
+        2,
+        6
+      ]
+    },
+    "qualified": {
+      "old": [
+        20,
+        28
+      ]
+    },
+    "orders": {
+      "old": {
+        "additional": [
+          28,
+          32
+        ],
+        "timeout": 52
+      },
+      "new": {
+        "threshold": [
+          32,
+          34
+        ],
+        "timeout": 51
+      }
+    },
+    "intervalRule": {
+      "segment": "half-open",
+      "initialClockMargin": 2
+    },
+    "calibration": {
+      "boundsByGauge": {
+        "M1": [
+          -1,
+          1
+        ],
+        "P3": [
+          -0.2,
+          0.2
+        ]
+      },
+      "referenceUnit": "synthetic units",
+      "guardDelayByBranch": {
+        "old": [
+          1,
+          4
+        ],
+        "new": [
+          2,
+          6
+        ]
+      }
+    },
+    "partial": {
+      "oldQualified": [
+        20,
+        28
+      ],
+      "newStandalone": [
+        30,
+        31
+      ],
+      "claimAt": 40
+    },
+    "switch": {
+      "beforeAt": 21,
+      "witness": "independent local mount"
+    }
+  },
+  "parameterDigest": "b6e3223eb84fe801",
+  "analysisVerdict": "partial",
+  "coverage": {
+    "verifiedInterval": [
+      20,
+      28
+    ],
+    "claimRange": [
+      20,
+      28
+    ],
+    "pressure": {
+      "nominal": [
+        20,
+        27
+      ],
+      "calibratedPossible": [
+        19,
+        28
+      ]
+    },
+    "boundaries": [
+      "低档档位带 [20,28] 由终端 claim 与旧表 M1 本地分度读数（s1 [20,27]，校准界 ±1）共同支撑。",
+      "M1 校准后真实可能带下界到 19、上界到 28：上沿恰好抵达档位上限，故为低档/粗分度证据；不得据此签较宽段 [28,32]。",
+      "早期旧回水段经延迟界 [1,4] 可归属 [3,6] 的旧接法（v2，s1→out1）压力窗；[21,24] 的 out1 读数处于 v3 接法代次，不计入本档。",
+      "本记录照原参数（initialClockMargin=2、M1 ±1）保存；复核请走 recheck，不修改本快照。",
+      "签收终端 handover 于场景钟 20 留有 o67 的 claim/received 记录，档位 [20, 28]。",
+      "回水量 evt:shop:b5:i1:outflow（流量 [3, 7]，窗 [4, 9)）经延迟界 [1, 4] 反推源段 [0, 8)，与单代次压力段 segment:M1|b2:3-6 原生重叠 3（归属 old 回路；压力与流量来自独立端）。",
+      "隔离读数 evt:legacy:b2:i2:pressure：M1@out1 窗 [21,24) 时生效接法为 v3（本接件登记 v2）；不跨接法相减、不顶替本档。",
+      "隔离读数 evt:dual:b3:i3:pressure：P3@s1 窗 [25,28) 时生效接法为 v3（本接件登记 v2）；不跨接法相减、不顶替本档。",
+      "隔离读数 evt:dual:b4:i1:pressure：P3@s1 窗 [32,39) 时生效接法为 v3（本接件登记 v2）；不跨接法相减、不顶替本档。",
+      "当前最佳代次 M1/boot2：压力可能带 [19, 28]；最长连续覆盖 3（要求 无）；结论：partial。"
+    ],
+    "closure": {
+      "closed": false,
+      "reasons": [
+        "校准后压力可能带 [19, 28] 未完全落入要求带 [20, 28]"
+      ],
+      "warnings": [
+        "3 条压力读数虽落在同名端点，但产生于另一接法代次，已隔离不计入本档（共享供水节点/换通道时尤其需要）",
+        "2 条压力读数的节点不属于本接件登记端点，未纳入计算",
+        "缺少该表计在本支路的本地在位见证（mount/inPlace）；接法 port 事件部分支撑闭合，建议补挂载见证"
+      ]
+    }
+  },
+  "devices": [
+    {
+      "device": "handover",
+      "kinds": [
+        "claim"
+      ],
+      "boots": [
+        6
+      ],
+      "gauges": []
+    },
+    {
+      "device": "legacy",
+      "kinds": [
+        "pressure"
+      ],
+      "boots": [
+        2
+      ],
+      "gauges": [
+        "M1"
+      ]
+    },
+    {
+      "device": "fittings",
+      "kinds": [
+        "port"
+      ],
+      "boots": [
+        4
+      ],
+      "gauges": []
+    },
+    {
+      "device": "shop",
+      "kinds": [
+        "outflow"
+      ],
+      "boots": [
+        5
+      ],
+      "gauges": []
+    }
+  ],
+  "workpieces": [
+    {
+      "lineOrderId": "o67",
+      "fittingId": "F-OLD-V2",
+      "coupler": "v2",
+      "branch": "old",
+      "workpiece": {
+        "name": "旧支路软接 v2",
+        "serial": "WP-OLD-067"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "uid": "evt:handover:b6:i1:claim",
+      "device": "handover",
+      "kind": "claim",
+      "boot": 6,
+      "index": 1,
+      "body": {
+        "order": "o67",
+        "branch": "old",
+        "range": [
+          20,
+          28
+        ],
+        "phase": "received"
+      }
+    },
+    {
+      "uid": "evt:legacy:b2:i1:pressure",
+      "device": "legacy",
+      "kind": "pressure",
+      "boot": 2,
+      "index": 1,
+      "body": {
+        "node": "s1",
+        "gauge": "M1",
+        "boot": 2,
+        "from": 3,
+        "to": 6,
+        "lo": 20,
+        "hi": 27
+      }
+    },
+    {
+      "uid": "evt:fittings:b4:i1:port",
+      "device": "fittings",
+      "kind": "port",
+      "boot": 4,
+      "index": 1,
+      "body": {
+        "junction": "J1",
+        "a": "s1",
+        "b": "out1",
+        "coupler": "v2",
+        "actualAt": 3
+      }
+    },
+    {
+      "uid": "evt:shop:b5:i1:outflow",
+      "device": "shop",
+      "kind": "outflow",
+      "boot": 5,
+      "index": 1,
+      "body": {
+        "branch": "old",
+        "min": 3,
+        "max": 7,
+        "from": 4,
+        "to": 9
+      }
+    }
+  ],
+  "evidenceTimeRanges": [
+    {
+      "uid": "evt:legacy:b2:i1:pressure",
+      "kind": "pressure",
+      "device": "legacy",
+      "boot": 2,
+      "field": {
+        "from": 3,
+        "to": 6
+      },
+      "at": 6
+    },
+    {
+      "uid": "evt:fittings:b4:i1:port",
+      "kind": "port",
+      "device": "fittings",
+      "boot": 4,
+      "field": {
+        "at": 3
+      },
+      "at": 3
+    },
+    {
+      "uid": "evt:shop:b5:i1:outflow",
+      "kind": "outflow",
+      "device": "shop",
+      "boot": 5,
+      "field": {
+        "from": 4,
+        "to": 9
+      },
+      "at": 9
+    }
+  ],
+  "terminalDelivery": {
+    "ok": true,
+    "source": "handover claim event",
+    "claimUid": "evt:handover:b6:i1:claim"
+  },
+  "preserved": true,
+  "schema": "water-bench-signoff/1",
+  "signedAt": "2026-12-07T02:16:27.749Z"
+}

@@ -1,0 +1,215 @@
+{
+  "orderId": "MO-SHIFT-A",
+  "tierId": "old-wide",
+  "auditor": "审核员·林",
+  "kind": "alternate-parameter-recheck",
+  "overrides": {
+    "clockMargin": 3,
+    "clockOffsets": {},
+    "assembly": {
+      "assumeM1MovedToOut1At": 21,
+      "note": "检验若按另一装配假设，旧两端读数能否闭合——仍不能跨接法相减"
+    },
+    "calibration": null
+  },
+  "rawEvidenceCount": 16,
+  "basedOnSignoff": null,
+  "originalParameterDigest": "b6e3223eb84fe801",
+  "results": [
+    {
+      "tierId": "old-wide",
+      "branch": "old",
+      "verdict": "partial",
+      "requiredRange": [
+        28,
+        32
+      ],
+      "recomputedInterval": [
+        19,
+        28
+      ],
+      "nominal": [
+        20,
+        27
+      ],
+      "stability": {
+        "requiredSpan": 15,
+        "bestGeneration": "M1|b2",
+        "longest": {
+          "from": 3,
+          "to": 6,
+          "length": 3
+        },
+        "met": false
+      },
+      "attribution": [
+        {
+          "status": "attributed",
+          "sourcePossible": {
+            "from": -3,
+            "to": 11
+          },
+          "matches": [
+            {
+              "pressureUid": "segment:M1|b2:3-6",
+              "memberUids": [
+                "evt:legacy:b2:i1:pressure"
+              ],
+              "generation": 2,
+              "overlap": {
+                "from": 3,
+                "to": 6,
+                "length": 3
+              },
+              "sourceWindow": {
+                "from": 0,
+                "to": 8
+              }
+            }
+          ]
+        }
+      ],
+      "possibleRanges": [
+        {
+          "label": "M1/boot2 校准后压力可能带",
+          "range": [
+            19,
+            28
+          ],
+          "nominal": [
+            20,
+            27
+          ],
+          "generation": 2,
+          "uids": [
+            "evt:legacy:b2:i1:pressure"
+          ]
+        },
+        {
+          "label": "接法代次不符的 M1@out1 读数（active=v3，expected=v2）",
+          "range": [
+            7,
+            11
+          ],
+          "nominal": [
+            8,
+            10
+          ],
+          "generation": 2,
+          "excludedFromCoverage": true,
+          "reason": "该读数窗口内实际生效的是另一接法；支路被隔开时供水总压不等于接件两端差",
+          "uids": [
+            "evt:legacy:b2:i2:pressure"
+          ],
+          "window": {
+            "from": 21,
+            "to": 24
+          }
+        },
+        {
+          "label": "接法代次不符的 P3@s1 读数（active=v3，expected=v2）",
+          "range": [
+            33,
+            33.7
+          ],
+          "nominal": [
+            33.2,
+            33.5
+          ],
+          "generation": 3,
+          "excludedFromCoverage": true,
+          "reason": "该读数窗口内实际生效的是另一接法；支路被隔开时供水总压不等于接件两端差",
+          "uids": [
+            "evt:dual:b3:i3:pressure"
+          ],
+          "window": {
+            "from": 25,
+            "to": 28
+          }
+        },
+        {
+          "label": "接法代次不符的 P3@s1 读数（active=v3，expected=v2）",
+          "range": [
+            32.8,
+            33.5
+          ],
+          "nominal": [
+            33,
+            33.3
+          ],
+          "generation": 4,
+          "excludedFromCoverage": true,
+          "reason": "该读数窗口内实际生效的是另一接法；支路被隔开时供水总压不等于接件两端差",
+          "uids": [
+            "evt:dual:b4:i1:pressure"
+          ],
+          "window": {
+            "from": 32,
+            "to": 39
+          }
+        },
+        {
+          "label": "未绑定到本接件端点的 P3@return",
+          "range": null,
+          "excludedFromCoverage": true,
+          "uids": [
+            "evt:dual:b3:i4:pressure"
+          ]
+        },
+        {
+          "label": "未绑定到本接件端点的 P3@return",
+          "range": null,
+          "excludedFromCoverage": true,
+          "uids": [
+            "evt:dual:b4:i2:pressure"
+          ]
+        }
+      ],
+      "independentSegments": [
+        {
+          "kind": "return-flow-attributed",
+          "flowUid": "evt:shop:b5:i1:outflow",
+          "branch": "old",
+          "flowWindow": {
+            "from": 4,
+            "to": 9
+          },
+          "sourceWindow": {
+            "from": 0,
+            "to": 8
+          },
+          "overlap": {
+            "from": 3,
+            "to": 6,
+            "length": 3
+          },
+          "matchedSegment": "segment:M1|b2:3-6",
+          "generation": 2
+        }
+      ],
+      "closure": {
+        "closed": false,
+        "reasons": [
+          "单一代次最长连续稳定覆盖 3 < 要求 15（不得跨 boot 拼接）",
+          "校准后压力可能带 [19, 28] 未完全落入要求带 [28, 32]"
+        ],
+        "warnings": [
+          "3 条压力读数虽落在同名端点，但产生于另一接法代次，已隔离不计入本档（共享供水节点/换通道时尤其需要）",
+          "2 条压力读数的节点不属于本接件登记端点，未纳入计算",
+          "缺少该表计在本支路的本地在位见证（mount/inPlace）；接法 port 事件部分支撑闭合，建议补挂载见证"
+        ]
+      },
+      "boundaries": [
+        "回水量 evt:shop:b5:i1:outflow（流量 [3, 7]，窗 [4, 9)）经延迟界 [1, 4] 反推源段 [0, 8)，与单代次压力段 segment:M1|b2:3-6 原生重叠 3（归属 old 回路；压力与流量来自独立端）。",
+        "隔离读数 evt:legacy:b2:i2:pressure：M1@out1 窗 [21,24) 时生效接法为 v3（本接件登记 v2）；不跨接法相减、不顶替本档。",
+        "隔离读数 evt:dual:b3:i3:pressure：P3@s1 窗 [25,28) 时生效接法为 v3（本接件登记 v2）；不跨接法相减、不顶替本档。",
+        "隔离读数 evt:dual:b4:i1:pressure：P3@s1 窗 [32,39) 时生效接法为 v3（本接件登记 v2）；不跨接法相减、不顶替本档。",
+        "当前最佳代次 M1/boot2：压力可能带 [19, 28]；最长连续覆盖 3（要求 15）；结论：partial。"
+      ]
+    }
+  ],
+  "note": "复核仅基于同一回路的原始来件重算；已签收证据按原参数保留，本结果不覆盖任何 signoff。",
+  "id": "RC-7e604155-0",
+  "schema": "water-bench-recheck/1",
+  "createdAt": "2026-12-07T02:16:28.359Z"
+}

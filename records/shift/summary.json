@@ -1,0 +1,63 @@
+{
+  "runId": "shift-2026-12-07T02-16-26",
+  "dir": "/workspace/records/shift",
+  "orderId": "MO-SHIFT-A",
+  "reportPath": "/workspace/records/shift/report.md",
+  "decision": "new-first",
+  "proposalId": "VR-MO-SHIFT-A-new-narrow-mxcn2vsc",
+  "commandReceipts": {
+    "route": {
+      "id": "cmd-route-new-01",
+      "type": "received",
+      "boot": 4
+    },
+    "mount": {
+      "id": "cmd-mount-p3-new-01",
+      "type": "received",
+      "boot": 3
+    }
+  },
+  "outcomes": {
+    "newNarrowVerdict": "satisfied",
+    "newInterval": [
+      32.6,
+      33.5
+    ],
+    "newStabilityMet": true,
+    "newSignoff": "SIGN-NEW-NARROW-ALL-02",
+    "partialSignoff": "SIGN-NEW-NARROW-PARTIAL-01",
+    "oldLowPreserved": "SIGN-OLD-LOW-O67-PRESERVED",
+    "bypassSignoff": "SIGN-BYPASS-FLOW-ALL-01",
+    "oldWideState": "deferred",
+    "fullSignTerminalOk": true
+  },
+  "gapCount": 1,
+  "gaps": [
+    {
+      "device": "dual",
+      "fromBoot": 3,
+      "toBoot": 4,
+      "gap": true,
+      "protocolGap": false,
+      "at": "2026-12-07T02:16:27.567Z"
+    }
+  ],
+  "swapRecheckCount": 3,
+  "disruptionLog": [
+    "场景钟 29 对 dual/P3 执行 isolate（拔插）：链路关闭=true；台账保留 boot3 已收读数。",
+    "resume 后重连 dual 并重新 hello/read：同 boot=3，缓存续读，未发生代次切换。",
+    "场景钟 32 仪表重启 dual/P3：boot→4，index 重新起算；旧 boot3 读回口径不跨代解释，恢复后按新代次重新采集。",
+    "控制端连接短时断开后自动重连；commands 台账保留 4 条已收请求（含收到时代次）。",
+    "对签收终端 handover 预置 drop-reply：全额签收请求的首个回应丢失且连接被拆；工作台用同一请求 id 重连重试，台架按 id 回送已存 receipt。"
+  ],
+  "signoffIds": [
+    "SIGN-NEW-NARROW-PARTIAL-01",
+    "SIGN-OLD-LOW-O67-PRESERVED",
+    "SIGN-BYPASS-FLOW-ALL-01",
+    "SIGN-NEW-NARROW-ALL-02"
+  ],
+  "recheckIds": [
+    "RC-fbb41048-d",
+    "RC-7e604155-0"
+  ]
+}
